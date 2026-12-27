@@ -17,6 +17,7 @@ const RULES = {
   Music: [".mp3", ".wav"],
   Videos: [".mp4", ".mkv", ".mov"],
   Random: [".xyz"],
+  Archives: [".zip", ".rar", ".7z"],
 };
 
 // Temporary files and partial downloads
