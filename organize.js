@@ -7,7 +7,22 @@
 const fs = require("fs");
 const path = require("path");
 
-const SOURCE_DIR = path.join(__dirname, "test-folder");
+// Optional folder path from the command line; defaults to test-folder
+const folderArg = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
+const SOURCE_DIR = path.resolve(
+  folderArg || path.join(__dirname, "test-folder"),
+);
+
+// Stop on a wrong path or a code project folder
+const isProject = [".git", "package.json", "organize.js"].some((item) =>
+  fs.existsSync(path.join(SOURCE_DIR, item)),
+);
+
+if ((folderArg && !fs.existsSync(SOURCE_DIR)) || isProject) {
+  console.error(`Cannot organize this folder: ${SOURCE_DIR}`);
+  process.exit(1);
+}
+
 const DRY_RUN = !process.argv.includes("--move"); // Safe by default
 const SCAN_INTERVAL_MS = 3000;
 

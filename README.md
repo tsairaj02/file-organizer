@@ -1,17 +1,29 @@
 # File Organizer
 
-A dependency-free Node.js script that sorts files into folders by extension.
+A dependency-free Node.js script that automatically sorts files into folders by type.
 
 ## Features
+
 - Preview mode by default
-- Never overwrites existing files
+- Works with `test-folder` or any folder you choose
+- Keeps existing files by adding a number to duplicate names
 - Skips hidden, temporary and partial download files
 
+## Requirements
+
+- Node.js
+
 ## Usage
+
 ```bash
-node organize.js         # preview
-node organize.js --move  # move files
+node organize.js                          # preview test-folder
+node organize.js --move                   # organize test-folder
+node organize.js "path/to/folder"         # preview a custom folder
+node organize.js "path/to/folder" --move  # organize a custom folder
 ```
 
-## How it works
-The script checks `test-folder` every 3 seconds and organizes its top-level files once they stop changing.
+Press `Ctrl+C` to stop.
+
+## Categories
+
+Images, Documents, Music, Videos, Archives, Random and Others.
